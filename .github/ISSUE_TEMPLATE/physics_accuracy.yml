@@ -1,0 +1,42 @@
+name: Physics or history is wrong
+description: A formula, parameter, behavior or historical detail doesn't match a public reference.
+labels: ["physics"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Correctness is the point of this project, so these reports matter. Please point to a **public** source:
+        a textbook (with edition and page or equation), a published paper, or a public historical record.
+  - type: textarea
+    id: what
+    attributes:
+      label: What the simulator does
+      description: The function, view, scenario or document section, and what it computes or shows.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should do
+      description: The correct behavior or value, with numbers where you can.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Public reference
+      description: Book (author, title, edition, page or equation), paper, or link.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How to check it
+      description: Optional. A worked example or closed-form result a validation test could use.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public sources only
+      options:
+        - label: My reference is public, and this issue contains no classified, export-controlled or proprietary information.
+          required: true

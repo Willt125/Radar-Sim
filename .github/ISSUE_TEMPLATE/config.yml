@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project scope and design
+    url: https://github.com/Willt125/Radar-Sim/blob/main/docs/design.md
+    about: Read the design document and README scope before proposing larger work.

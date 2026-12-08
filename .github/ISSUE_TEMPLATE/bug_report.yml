@@ -1,0 +1,58 @@
+name: Bug report
+description: Something crashes, misbehaves or looks wrong in the app.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a physics or history error (a wrong formula, number or date), use **Physics or history is wrong** instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: Steps, and the scenario file if one is involved (attach it).
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `python -c "import radarsim; print(radarsim.__version__)"`, or the commit.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and Python version
+      placeholder: Windows 11, Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      description: Any traceback or console output.
+      render: text
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public information only
+      options:
+        - label: This issue contains no classified, export-controlled or proprietary information.
+          required: true

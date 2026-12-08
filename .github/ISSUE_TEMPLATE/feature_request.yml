@@ -1,0 +1,42 @@
+name: Feature or content proposal
+description: A new feature, era content, scenario, view or physics layer.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the README's **Vision & scope** and the build stages in `docs/design.md` first. Proposals outside them are usually declined, however good.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What it would show or let you do
+      description: The radar, EW or stealth behavior a user would understand afterwards.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How it might work. Physics references welcome.
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Where it fits
+      description: The Vision & scope item, era or build stage this belongs to.
+      placeholder: "Era 3, stage 3"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources
+      description: For any real system involved, the public sources its parameters would come from.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public information only
+      options:
+        - label: This proposal contains no classified, export-controlled or proprietary information.
+          required: true
