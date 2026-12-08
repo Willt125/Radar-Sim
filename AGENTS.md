@@ -27,6 +27,7 @@ Qt and PyQtGraph desktop UI. See the README and [docs/design.md](docs/design.md)
 - `src/radarsim/ui/`: views. `app.py` is the stage 0 window (SNR versus range).
 - `tests/`: validation tests per physics layer; `test_architecture.py` enforces the rules below.
 - `docs/design.md`: the design: views, time model, physics layers, eras, build stages.
+- `CHANGELOG.md`: user-visible changes per release. `.github/`: CI, PR and issue templates.
 
 ## Rules
 
@@ -46,6 +47,10 @@ Qt and PyQtGraph desktop UI. See the README and [docs/design.md](docs/design.md)
 - **Public sources only** (CONTRIBUTING.md): every parameter of a named real system cites a public
   source next to it; modern systems are generic stand-ins; nothing classified, export-controlled
   or proprietary.
+- **Every user-visible change adds a line under `## [Unreleased]` in `CHANGELOG.md`**, in the same
+  PR. A change to simulated results goes under **Changed**, with what moves and by how much.
+- **The version lives only in `src/radarsim/__init__.py`**, in PEP 440 form; versioning rules are in
+  CONTRIBUTING.md → Versioning. Don't bump it outside a release.
 - **`docs/design.md` is the plan.** A change to scope, stages or architecture updates it in the
   same PR.
 

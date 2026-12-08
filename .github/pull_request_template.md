@@ -28,7 +28,8 @@ agreement, saved scenarios? -->
 
 ## Details
 
-<!-- Design choices, what you ruled out, the checks you ran with their numbers. -->
+<!-- Design choices, what you ruled out, the checks you ran with their numbers.
+User-visible change? Add a line under [Unreleased] in CHANGELOG.md. -->
 
 <!-- Last line: the model and harness that wrote the code, and the reviewer's model if
 you used one. Example: Written by Claude Opus 5.5 in Claude Code; reviewed by GPT-5 in Codex.

@@ -69,6 +69,28 @@ what could break. Details go below. Use the sections in the
   if you used one, for example `Written by Claude Opus 5.5 in Claude Code; reviewed by GPT-5 in
   Codex.` Write `No agent` if you wrote it yourself.
 
+## Versioning
+
+Releases follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html): `MAJOR.MINOR.PATCH`,
+tagged `vMAJOR.MINOR.PATCH`.
+
+- **Public API.** SemVer needs one declared. Ours is: the scenario and platform-library file
+  formats, the recorded-run format, and the `radarsim` command. The Python package's internals are
+  not public API until the changelog declares a part of it so.
+- **Before 1.0.0** anything may change (SemVer rule 4), but we still bump MINOR for a breaking
+  change to the public API and PATCH for fixes, so the number stays meaningful. 1.0.0 comes when
+  the scenario format is stable enough to promise.
+- **Changed results.** A fix that changes what an existing scenario simulates (a corrected
+  formula, a new loss term) is listed under **Changed** in the changelog, saying what moves and by
+  how much, even when it ships as a PATCH.
+- **Version string.** `src/radarsim/__init__.py` holds the only copy. Python packaging requires
+  [PEP 440](https://peps.python.org/pep-0440/) syntax, so pre-releases are written PEP 440's way:
+  `0.1.0.dev0`, `1.0.0a1`, `1.0.0rc1` (SemVer `0.1.0-dev.0`, `1.0.0-alpha.1`, `1.0.0-rc.1`). A
+  release itself is plain `MAJOR.MINOR.PATCH`, valid in both.
+- **Changelog.** Every user-visible change adds a line under `## [Unreleased]` in
+  [CHANGELOG.md](CHANGELOG.md), in the same PR. A release renames that heading to the version and
+  date.
+
 ## License
 
 Contributions are under the [MIT license](LICENSE).

@@ -66,6 +66,7 @@ libraries such as `libegl1` and `libxkbcommon0`.
   compute physics.
 - `tests/`: validation tests against independent references, plus architecture rules.
 - `docs/design.md`: the design document: views, time model, physics layers, eras, stages.
+- `CHANGELOG.md`: changes per release ([Semantic Versioning](https://semver.org/)).
 
 ## Contributing
 
