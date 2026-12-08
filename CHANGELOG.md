@@ -13,5 +13,6 @@ All notable changes to this project are documented here. The format follows
   detection range, with validation tests against independent references.
 - Platform motion (constant velocity) and radar-target geometry: slant range and radial velocity,
   validated against the closed-form fly-by.
-- Stage 0 window plotting single-pulse SNR versus range.
+- Stage 0 window plotting single-pulse SNR versus range, and SNR and radial velocity over time for
+  a target flying past the radar.
 - Project rules, design document, CI, and issue and PR templates.
