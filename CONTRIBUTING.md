@@ -69,6 +69,39 @@ what could break. Details go below. Use the sections in the
   if you used one, for example `Written by Claude Opus 5.5 in Claude Code; reviewed by GPT-5 in
   Codex.` Write `No agent` if you wrote it yourself.
 
+## How PRs are merged
+
+PRs merge with a **merge commit**. Squash and rebase merging are turned off. Your commits land on
+`main` exactly as you wrote them, and the merge commit marks where the PR begins and ends. So the
+commits are part of what gets reviewed.
+
+**Tidy your commits before the PR is merged:**
+
+- **Each commit is one logical change, and stands on its own.** It passes `ruff check .` and
+  `pytest`, so `git bisect` works across every commit on `main`.
+- **No fix-up commits.** Fold "fix typo", "wip", "address review" and the like into the commit
+  they correct. During review, fix-up commits are welcome because they're easier to review; tidy
+  them away once review is done and before merge.
+- **Messages follow [AGENTS.md](AGENTS.md):** the subject names what changed, in searchable
+  words; the body gives the why, what you ruled out, what you ran (with numbers) and what you
+  didn't test.
+- **Rebase onto `main` to catch up; don't merge `main` into your branch.** A PR contains no merge
+  commits of its own.
+
+One way to do it, which also works for agents with no interactive editor: make each correction
+with `git commit --fixup=<commit>`, then fold them all in.
+
+```bash
+GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash origin/main
+```
+
+```bash
+git push --force-with-lease
+```
+
+Force-push only your own PR branch, never `main`. A maintainer may ask you to tidy before
+merging.
+
 ## Versioning
 
 Releases follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html): `MAJOR.MINOR.PATCH`,

@@ -11,7 +11,9 @@ Qt and PyQtGraph desktop UI. See the README and [docs/design.md](docs/design.md)
 - Weigh every feature against README → Vision & scope and the stage plan in `docs/design.md`;
   anything outside them is a proposal with its cost, not work to do.
 - Before repeating or reversing earlier work, read its history (`git log -- <path>`, `git log -S`).
-- Commit small. The subject names what changed, in searchable words; the body gives the why, what
+- Commit small; each commit passes the checks on its own, since PRs merge with a merge commit and
+  every commit lands on `main` (CONTRIBUTING.md → How PRs are merged). The subject names what
+  changed, in searchable words; the body gives the why, what
   you ruled out, what you ran (with numbers) and what you didn't test.
 - Keep each fixed bug's reproduction as a test.
 - PRs follow `CONTRIBUTING.md`: the body is written top-down, with evidence, and ends with the
