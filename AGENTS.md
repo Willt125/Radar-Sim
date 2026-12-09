@@ -25,8 +25,9 @@ Qt and PyQtGraph desktop UI. See the README and [docs/design.md](docs/design.md)
 
 - `src/radarsim/core/`: the simulation core. `constants.py` (physical constants), `units.py`
   (dB and wavelength conversions), `radar_equation.py` (two-way and one-way power, noise, SNR,
-  detection range).
-- `src/radarsim/ui/`: views. `app.py` is the stage 0 window (SNR versus range).
+  detection range), `kinematics.py` (platform motion in a flat local frame, slant range, radial
+  velocity).
+- `src/radarsim/ui/`: views. `app.py` is the stage 0 window (SNR versus range; a fly-by over time).
 - `tests/`: validation tests per physics layer; `test_architecture.py` enforces the rules below.
 - `docs/design.md`: the design: views, time model, physics layers, eras, build stages.
 - `CHANGELOG.md`: user-visible changes per release. `.github/`: CI, PR and issue templates.

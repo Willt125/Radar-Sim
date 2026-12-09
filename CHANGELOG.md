@@ -11,5 +11,8 @@ All notable changes to this project are documented here. The format follows
 
 - Radar equation: two-way echo power, one-way intercept power, thermal noise, SNR and maximum
   detection range, with validation tests against independent references.
-- Stage 0 window plotting single-pulse SNR versus range.
+- Platform motion (constant velocity) and radar-target geometry: slant range and radial velocity,
+  validated against the closed-form fly-by.
+- Stage 0 window plotting single-pulse SNR versus range, and SNR and radial velocity over time for
+  a target flying past the radar.
 - Project rules, design document, CI, and issue and PR templates.
